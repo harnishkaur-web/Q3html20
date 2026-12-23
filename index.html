@@ -7,82 +7,154 @@
 <meta name="description" content="A two-sided card: what never to type into an AI tool and what to always declare on the front, and the masking steps, a disclosure sentence and who to ask on the back.">
 <meta name="schema-code" content="AAI-E-MC3-S03-CARD01">
 <meta name="mapped-performance-criteria" content="PC 5.1 to 5.5">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Source+Code+Pro:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="theme-color" content="#080D24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="top"><span class="brand">SWIFT AI ACADEMY</span><span>Prompt Card · 30 min</span></header>
+<body class="intro">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 7 3 3H7l3-3zM12 13v8"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 14h4"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM6 6l12 12"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 5h16M7 11h10M10 17h4"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M19 4l-7 7M8 10l6 6M8 10l-5 6 5 5 6-5M7 17l2 2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M4 4v4h4"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 7h5a2.5 2.5 0 1 1 5 0h6v5a2.5 2.5 0 1 0 0 5v3H4z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 9l3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-1 .5-1 1.2-1 2.2M12 17v.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 1 1 2 1 2h4s0-1 1-2a6 6 0 0 0-3-11z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 13l3 3 5-5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M5 17H3V9h18v8h-2M7 14h10v7H7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></symbol>
+</svg>
+
+<header class="top">
+  <span class="brand"><img src="data:image/png;base64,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" alt="" width="30"><span><b>Swift AI</b><small>Academy</small></span></span>
+  <span class="htitle">Prompt Card · 30 min</span>
+  <span class="ring" id="ring" role="img" aria-label="0 of 7 tasks done"><b id="ringNum">0/7</b></span>
+  <button type="button" class="pocketbtn" id="pocketBtn" aria-haspopup="dialog"><svg class="ic"><use href="#i-card"/></svg><span>My card</span></button>
+  <button type="button" class="iconbtn" id="soundBtn" aria-pressed="true" aria-label="Sound effects on. Tap to mute"><svg class="ic"><use href="#i-sound"/></svg></button>
+</header>
 <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+
+<div class="pocket" id="pocket" hidden>
+  <div class="sheetbox" role="dialog" aria-modal="true" aria-label="Your pocket card">
+    <div class="pillrow" id="pocketTabs">
+      <button type="button" aria-pressed="true">Front</button>
+      <button type="button" aria-pressed="false">Back</button>
+      <button type="button" class="close" id="pocketClose">Close</button>
+    </div>
+    <div id="pocketBody"></div>
+  </div>
+</div>
+
 <main id="deck">
 
-<section class="slide" id="s1">
+<section class="slide cover" id="s1">
+  <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABVCAYAAAC2L+EmAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABFvSURBVHhe7V0JeBRVtgbfjDPOjE+fI/Pe6BuVHcKS7k4CSXd1NxDCriBk6epOAHFwGR0RGRRFQR2UAZ5eFWSHuWxCmmwgMOygAqKEHWQVQR1WhSTd1VuW875TqUhzUkl6iwTo//v+7+Pre+rcW+du55x7UzRqdBMAGjVq7CvQxnsLtMNcubpXPPnal7wFOpunQBNDZaOIINDw7gLdM54C3cHSFXEA6xKucm0CuPJ0Fd4C3TYpV5NKn40iTBQt6dDMu0K3HTZ0AlgVB1KOFhzLr6UrVwewJl7uEHd+nP3I3NZ3Uj1RhICibG0LT77u32hYanQ1OnO0ABs7gStPuxPsMb+j+qIIAvBP86+dOdpDaPwSe3Vj10h7ZScUZ2tyqc4ogkCRXTMeNnWSDVrNyHVQngnrE6AkJ3YA1RtFALhsj7vLYddexg2XGjdQ4p5QYtd+SXVHEQBKlmsHondDjRoMXblacOfpoCQnrg3VH0UdcNi1U3AJoUYNlkonZlL9UdSBkmzNsnBngNwB8gaueZnqj6IOOJZr7fCvCHVAtnYs1R9FHXAu174XqO9fG1FHcbZ2GNUfRR1w2GNt4XYARsy+Ah04czWxVH8UdaAkW9NEytE6vPm6aoYNlBWr4nH0H4bxjW6j+qMIAMXZsRPD2Ygxd1Rs1z5G9UYRIC4uTVpUvjq0DqhYHYfezxaARo2p3igCwEnefUTFajNIOTqAf8VD2Uo0aHVDq9GTp8WMqNOZq/sj1RtFANgz69GEC8t6lrnyE6G0QN4DXncs1x7GBBtuqtTgSOdyLZSvjANYGw+u3ATwrepafn5Zt1FUdxR1YNvcYXce5YO+Ls7rDrA+EZeRafg75obc+drJnnzdRYwPMErG/UE+kMF/r4nHTjhenB0/9cpyc4WrIBmcBcllF+wpGlpHFLXg8xlD7Rdz0sC30owjezdsMf/Cv7woO+ae0pVxA9x5ujddedo5zlztLFeBdqx7RVxKxZoWv0KZy3bTu7C+B/hW9YAfspMPUB1R1IDV7z337PElT8K5Zb3BkZvkwMMYKhMIDtljbr+8vOth78c9Adb2hbPLuk+mMlEQLJn4ZtzW6aNKj3ArOAt6wsUlnS1UJhic/cgc78jvUV6S3wMu5QyEwtl/NlKZKBRMGz/td/YpE05+MXcEXMpNh28XdZlOZULB2aXdxsHaPnBq6VBY9d64UwunTPktlYkCO+CNacs2zJgEhxcOh5O8357CWXG/pDKhAGOAM4sf/uLgouchb+o8mDDGPpvK3PIYP3rZX5a8w2HThy/BwflZzpPz+7akMuGgcNaQNhs+HOeZ9fZCeGnMHhj05+P9qMwti2ee2aj7x6t5pUunvAuF80fBrpkZVioTCcyb8M5zH7y9HoaPOA7ds4rOx6RW3ENlbjmkZJ777fMjPzv+wd+Xw4aZk2DT+0/NpDKRxMiRmzdYn7kCXYYC6C0uOy2/5ZAx/MhHr43dBQsmz4eCd8fus49Pu53KRBL9h574U8oQZ7ExE6ArdoLosFGZWwZm66WnHn/+HEx49WNYOOkDqWDS6NZUpj7QKdXZ15RVVmrOqgBBdBWZbN50c5ZP0Fsq7qOyNy0S0ryaHkMk39Mj9sG0twpgzpuTf5YDcyG1pIkx0/eyYPW6BasHjLZS6DIEwJwFIFg9TpPNt0mweUX63E2FuCfgN3rRd6z/cAe89mohTB77zzlUpj5gsLjSTZmlZ7s+JhsbR78f3T91BpYbM31b9BlFzamOmwIGi7QYX3Lws2dhzN/WHrCPt9fruo/QWxwjceOVR/o1hlejW94fTJm+84LF0ZHquqEhWJzD0RDJg33w+LNfuV4ckdeWykQagigNQIPiCK9u7JooybNBsHq+S86q+D3VeUPCZPV2MGX6vIKtAh55ohQee3rXYCoTaZiHwN1G0XMxsJFfnd2GAQgWaQHV2+BhEn1JJqvvRUH0zBVsniUGi2u6IEonzYMBugwur+g9+Cyjz9QHDBbny7IRVYwbCI1WHxhtPtDbPD+LhxY2BNEzwJRZ9gWOOFzncerjklO5pqIhPLi2epMsjm702cgDGgui6yB2OjVsMOz2GIBBdL9OtTcwQGPB6pkpGxzXTpF6GVdptHrBmFlWKoiuV6iWSCLJ6nrQIEplOIppG4Kh/D4WaTPV36AgiFJ28uNq7p06cUPEpcFgkSZQXZGCUZQ6Vfr37mr1B0NTFs4A1zEcZLSOBoGr62xwL4ozAWcMeilUZ7jo9deKXxms0sDKzTe4dlHi0mmwSKfGj4eGd7ELp7nR5vWagnLxrhLXZ4Po/jYxteIOqrs26IdV3GnMdDc1Zrj0gtWVJoieFwyi+31BdOcJVvcXgug+I4guKVzjV7VRsLj20jY0CBhEaRJuUug304YHysrnXT8dPeJIQ9/blOVpK9jcyUabd4hR9LwmWD1zBKtnrSC6Dwii64Igunw4OuXoFTd6ZdO/duPHfE/obUMqs3TJtW/eEDAebjOI0leh+thVNGX6cIQdMYjSIkH0fCKIrhOC6L6Ca7fsTakYt8rA/mXySK3cg4pQh8EibTWI0jemzNBmZxVRN6Yx6Otfd+gt0n0GUfIEF2Gq0CLJ6ywdvf7GxVEur8Wiq1QQ3RcE0X1QED3rlDhjnNHqHSrYSpMFmyfGLMK9aWnwH3IbM1xGJaKtXm8ArHRh3WfMQ+DX9P2vOzBPIgcqIb7cNVQyk7hu454giO4vjVZ3vlH0fGCyekbhCDRm+vSC1d2sk63iP2lbaoNgcdlDCcZkJwGXR4vUMP/qPind0V726a3eao0PhkZbGY6yK2hgzMmjB0PrCgfm/lfuNto8h4IJyPCdsNP0outnidhDAk51g0VyVhqw+ksESlznDRbpMNUfSeA5gGD1nDNVdnYtrqlbXnaUjff/qJ4GB0F0fdkliJGlRnmTE6VFVHckYc50tzDavBIumSZb+U+eExpbzk8p5wDyXmMr3VcfsUm9wGBxjVLcyBDpll/akOHsTXVHEoYMaXbVZi5YpIl4Fmy0+RYIVs+nctxg9aw3Wb3MnFnai/EGGHDVBFxfBav7knK+GiSVnLtFKqzPMF9IPdvEILocyrGjQ7AW/ReVuaGBkah8jBdU0gtdz3KMAcqM6U4d1RlJdB747zGya4tZTYtzFi2/KaAXneMq94KaNjdifFspmAdXgCHDUS+XsKoQk2a/PWHAmdOYUDNl+irQc6MyNw0MFumNylQ0upY4G0hnYLyA/r68EfpKDBZHCtURaWh6FaYlpRdX7jMW1zpaftPAbIZfGK3ureasctnLwAj5pzRCVV7GVi4HW9g5psxSt14sTqJ6Igljqrupps/+PYlpP4Ipq6zMZC3tSmVuGugtzqnoDcnLkEU6ihGr3uruarT5nhRsnheMVu/jgkXqbBRdo2X3LwvAKHrOpGRWRPyqeMKg75MT0y9/lND/tEvTey90HnQO44wrHVO2/4HK3hRISr80oDJXU473acoEqxRHZfwhWNyfVfndhgznDFoeCuL6Hb1X1+/4X+IfOVnYaeBZSEovgo49dkCHlG3QeeD3kJh6CXR9D33VrvvWer+F8bMittuO+5PSr1yuOgPG+zdUhkLI8LQy2nweTBVjEIQzhcoEig49d+k69to1Lbb33ovxj5yCuEdOQHz/U6Dtsx9aG/OhY4+dkJj6A3R69HuIe/gExPbc9WPbLmuSqZ4bFppehVvkTKZ8cC2touU1ISntyt/kwGiwvBR9nZj6bcAHMomJO+5oZ95oaddt84b23T+F2N57oWPPXaDpvR9ie+0GTe9d61oZcna2MX0Mun5HIKH/qUXx/Y5tSxhwGjS9dkP75E/K2hhXDKF6bzi0SMp+LeHR7wCDMKPNe84sltxLZWpDfP9vdmLnyWfDGc73aTlF88TsFi0NuW+0Nq74OqbbZqjkJmjffRvEdN1Q3C556/x2PbbrMZJlHI7HdN2AnePTpB5vkpi64w5t30PrsEPaJ38CMV03Araf1nHDgHEQcIR1HnhOcfGCdynbGla00/TZX6pPv1KZk8nyCVQGwTj0YBzsD8bN8rRIyoYWSUuhpSEXWgkF0ErIP9TauHJ0y8SP7/eTH9a882Jon/wpdEjZnuP3+20dUj6fF9uzENqa10Ab0ypoljB/7g2VekAwDncxDmdwJGGAI1i9E6lMoGjZedFYXD46DzoP+vSSYwCVxmAc/sA4PMc47GUcgLCUcShomjCvH+OVBy/+YBwONOu0ANp12wSxKTsMtDymy8ZxWNbKkAMt9XbUt45xuJvKNVjgaGyaMB90/Y6CPqPoc4DQ8ziMQ+MHdTN24ohM6H8atH32zWEc3mEcflQx/LeMwz8Yhxo9GcahO8o2T1wCrYX8Gr+U2NqYP7SVIbeseeJiaJowD3UfYBwa/m1oxuFJfEEcObp+Rx14M4HKBAvGIQlHdYvExbLXomL4TxiHwYxDnV/AZRxW4zO4VLXW22v965dmSYuSm3da+GPT+LlV9ZzHpZXKNRgwDu0YBw82tl23LaDpsz+sP2RgHFoxDm8xDkcZhwrU2zR+NjTvvACN8T3jMJtxSKTP1QTGoQ3jUI56Hoqb9V2LXmvqPFl7QDMj5kHdjGN+nY3vl0HlrjsYh18q0xQeipsNbYwr51GZQIBLDuPQm3HIZRx8KqNd5kPx09+lz9YFxmFa1fMPaKe/SstrAuPQhHHYStowmspdVzAOH/o17ij64lSmNjAOf2QcXqjqREIv47CMcXi6aiYoIzHgNDXjcA/jUKw8KzEO/0NlaoMywBaTdslfaLnuYBwe9WsUeiBaKlMTlPUdN9YrKoY/zThMwKXIT36iX/m+Rmn2al6OGhiHUX7PzaflgYJxeJu0cUUge0+9gXF4iBhvBJWhYBzuZByGMA6fqhgduZlxsDEOv1F5FkfiV36y46iMGhiHr/2eCevriIzDU6S9hYzDA1Qu4sANTxmBmxiHwwrP+TWk1ut56B4qbuJ3Kkb/gXGYwTgk0OcolFlT9VwZ45CCwRW6v4zDHmXT3s04ZDMOWYzDcD/5iFwjZxz6+C1pSHynam1XgsSpjMNnysA5xDhsVJyLavKqUAy3SsVolDiir8nhYyDEODysTFU0Fn0GDfZXDKz8n6sLZCkKlOgB9aS6QgXjoGEcvvHTj3tLf6XMxDh8rtIGynzGoebvXqBCxsGh8mBNxE0SR9z9jMOLyiyhMm5ldAadnqgC4/DfjINTRXdtxKXyLqorHDAO96kYeqmfsxAIsV3Vb30wDslBKvKnWqfhOvx6uBEl43C7EnxR/YEQp39EP03GONzBOOSo1BUM0Xm5+rEoxuH3jMMFFcFQuAGDF8Yjc4GVcWAqdQTDt6nOSEDx5mhdwRCDy8oZyjhMUREIljjiw/I4KBiH1mHMyiriaAs7RULBOHykUlewfBMVoZuIXgktDJYlGEXShoYDJRFH6wmFb1Hd4UAZGLSOUHgOlaFbRwtC5RO0saFCSVOgG0frCIW7qf5woKTGaR0hEZWNpD+Gwam0saGCcbi3hs09FF6OpEfEOODBDa0jJKKyv9Mfw2CtwVkwYBya1RBLhEJ0hf+X1hEqlOQhrSMkorJX6I9hcC5tbKhQYgs53R0B4kyK2P6EA02ljpCIytBlrFYQIsfQxoYKxf/HUy9aRyg8qXZcGSoYhzdU6giJqOxPiqtWrTAERvR6IeOwXKWOULiQ6g4HjENXlTpCoadKoXx0FybRY4nojQLlsIbWEwpDvuylBiVLe0KlnmBZ+f9aMg7xKoXBciBtaCTAOGxXqSsYbqI6IwHGwapSV7C8+gUujMpUBAJlRKe4P5SgJ9hEXBWL6iMKroKSEqd1BsrqX4dhHGaqCNbFlTglqa5IQkkUBtsJaPx6/To65ruUe0S07rpY880/JTDDtAJ9iBI37pAvYQULJR+/U6UdatyGtzaojvqAcgaCKRP5BkYdxEHxrP/z/w+J1ITO9sDj7wAAAABJRU5ErkJggg==" alt="" width="46"><span>SWIFT AI ACADEMY</span></div>
+  <svg class="hero" viewBox="0 0 560 230" role="img" aria-labelledby="ht hd">
+    <title id="ht">Front and back of the card</title>
+    <desc id="hd">Front: a list of what never to type in and a list of what to always declare. Back: masking steps, a disclosure sentence and who to ask.</desc>
+    <g class="floatA">
+      <rect x="30" y="22" width="232" height="178" rx="18" fill="#2A2150" stroke="#FF8A80" stroke-width="1.5" transform="rotate(-5 146 111)"/>
+      <g transform="rotate(-5 146 111)">
+        <text x="50" y="54" fill="#FFB4AD" font-size="14" font-weight="700">FRONT · never and always</text>
+        <circle cx="62" cy="92" r="11" fill="none" stroke="#FF8A80" stroke-width="3"/><path d="M54 84l16 16" stroke="#FF8A80" stroke-width="3"/>
+        <text x="84" y="97" fill="#F6F4EF" font-size="14">Never type this in</text>
+        <circle cx="62" cy="134" r="11" fill="none" stroke="#4FE0A8" stroke-width="3"/><path d="M56 134l4 5 8-9" fill="none" stroke="#4FE0A8" stroke-width="3"/>
+        <text x="84" y="139" fill="#F6F4EF" font-size="14">Always declare this</text>
+      </g>
+    </g>
+    <g class="floatB">
+      <g transform="rotate(5 414 111)">
+        <rect x="298" y="22" width="232" height="178" rx="18" fill="#1B2A70" stroke="#8FA0FF" stroke-width="1.5"/>
+        <text x="318" y="54" fill="#B8C4FF" font-size="14" font-weight="700">BACK · mask and ask</text>
+        <text x="318" y="96" fill="#F6F4EF" font-size="14">Masking steps</text>
+        <text x="318" y="122" fill="#F6F4EF" font-size="14">Disclosure sentence</text>
+        <text x="318" y="148" fill="#F6F4EF" font-size="14">Who to ask</text>
+      </g>
+    </g>
+    <rect x="178" y="194" width="204" height="30" rx="15" fill="#2A2547" stroke="#F3AB31"/>
+    <text x="280" y="214" text-anchor="middle" fill="#FFC168" font-size="13" font-weight="700">The host rule comes first.</text>
+  </svg>
   <p class="kicker">Prompt Card · Theory · 0.5 hours</p>
   <h1>Safe Use Card</h1>
   <p class="sub">One card to keep near your workstation. The front says what never to type into an AI tool and what to always declare. The back shows how to mask a file, how to declare, and whom to ask.</p>
+  <button type="button" class="btn primary big" id="startBtn">Start &rarr;</button>
+  <p class="draftline">Draft for review. English only so far. All records are made up.</p>
   <p class="meta">AAI-E-MC3-S03-CARD01 · PC 5.1 to 5.5</p>
-  <div class="draft"><p><strong>Draft for review.</strong> This page is in English only. The brief asks for English and Gujarati cards in A4 and A5. All records here are made-up test data.</p></div>
-  <svg class="hero" viewBox="0 0 720 220" role="img" aria-labelledby="ht hd">
-    <title id="ht">Front and back of the card</title>
-    <desc id="hd">Front: a list of what never to type in and a list of what to always declare. Back: masking steps, a disclosure sentence and who to ask.</desc>
-    <rect x="0.5" y="0.5" width="719" height="219" rx="16" fill="#FFFFFF" stroke="#E2E6F2"/>
-    <g font-family="Rubik, Arial, sans-serif">
-      <rect x="40" y="24" width="300" height="172" rx="14" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="60" y="54" font-size="15" font-weight="700" fill="#3D5AFE">FRONT: never and always</text>
-      <text x="60" y="88" font-size="13" fill="#0E1B5C">Never type this in</text>
-      <text x="60" y="112" font-size="13" fill="#0E1B5C">Always declare this</text>
-      <rect x="380" y="24" width="300" height="172" rx="14" fill="#F6F8FF" stroke="#3D5AFE" stroke-width="1.5"/>
-      <text x="400" y="54" font-size="15" font-weight="700" fill="#3D5AFE">BACK: mask and ask</text>
-      <text x="400" y="88" font-size="13" fill="#0E1B5C">Masking steps · Disclosure sentence</text>
-      <rect x="400" y="140" width="260" height="38" rx="19" fill="#FFFFFF" stroke="#FBB034" stroke-width="2"/>
-      <text x="530" y="164" font-size="12" font-weight="700" fill="#0E1B5C" text-anchor="middle">The host rule comes first.</text>
-    </g>
-  </svg>
 </section>
 
-<section class="slide" id="s2">
-  <h2>How to use the card</h2>
-  <div class="tr" id="how"></div>
-  <div class="warn"><p><strong>Made-up details only.</strong> Never type or show Aadhaar, PAN, bank, health or personal details when you practise. Use an approved AI tool only, and only if your institution or employer allows AI for the task.</p></div>
+<section class="slide" id="s2" data-gate="how">
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-pin"/></svg></span><h2>How to use the card</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> turn over all four pinned notes. You are given the action; the back says how.</p></div>
+  <div class="board" id="how"></div>
+  <p class="gatemsg" id="g-how" role="status"></p>
+  <div class="callout warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>Made-up details only.</strong> Never type or show Aadhaar, PAN, bank, health or personal details when you practise. Use an approved AI tool only, and only if your institution or employer allows AI for the task.</p></div>
 </section>
 
 <section class="slide pc" id="s3">
   <p class="kicker noprint">The card · front</p>
-  <div class="cardf">
+  <div class="cardf front">
     <span class="side">FRONT · NEVER AND ALWAYS</span>
     <h2>Rule first. Then type.</h2>
     <p class="rf">Is AI allowed for this task, and is this tool approved? If not, do not use it.</p>
-    <div class="grp">NEVER TYPE THIS IN</div>
-    <ul><li>Names, phone numbers, addresses, ID and roll numbers</li><li>Bank, card and UPI details, salary or fee records</li><li>Health information</li><li>Customer records and job cards</li><li>Confidential employer or institution material</li><li>Passwords and one-time codes</li></ul>
+    <div class="grp no">NEVER TYPE THIS IN</div>
+    <ul class="no"><li>Names, phone numbers, addresses, ID and roll numbers</li><li>Bank, card and UPI details, salary or fee records</li><li>Health information</li><li>Customer records and job cards</li><li>Confidential employer or institution material</li><li>Passwords and one-time codes</li></ul>
     <div class="lim">Once typed, you cannot take it back.</div>
-    <div class="grp">ALWAYS DECLARE THIS</div>
-    <ul><li>That AI helped, and which approved tool</li><li>What you gave it</li><li>What you changed or checked</li><li>That you are responsible</li></ul>
+    <div class="grp yes">ALWAYS DECLARE THIS</div>
+    <ul class="yes"><li>That AI helped, and which approved tool</li><li>What you gave it</li><li>What you changed or checked</li><li>That you are responsible</li></ul>
     <div class="lim">If you hide AI use, you may break the rule. Declare in the form the rule asks.</div>
   </div>
-  <div class="noprint"><button type="button" class="btn light" onclick="window.print()">Print the card, both sides</button><p class="muted">Printing makes two pages: front and back. Check the print preview.</p></div>
+  <div class="noprint"><button type="button" class="btn light" onclick="window.print()"><svg class="ic"><use href="#i-print"/></svg>Print the card, both sides</button><p class="muted small">Printing makes two pages: front and back. Check the print preview.</p></div>
 </section>
 
-<section class="slide" id="s4">
-  <h2>Never type this in, explained</h2>
-  <p class="sub">Tap each one. In a workshop it may be a job card. On campus it may be a survey sheet. The rule is the same.</p>
-  <div class="tr" id="never"></div>
+<section class="slide" id="s4" data-gate="never">
+  <div class="h"><span class="badge red"><svg class="ic"><use href="#i-ban"/></svg></span><h2>Never type this in, explained</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> open all six tiles to see why. A job card or a survey sheet: the rule is the same.</p></div>
+  <div class="vault" id="never"></div>
+  <div class="why" id="neverOut" role="status">Tap a tile to see why.</div>
+  <p class="gatemsg" id="g-never" role="status"></p>
 </section>
 
-<section class="slide" id="s5">
-  <h2>Practice: can I type this?</h2>
+<section class="slide" id="s5" data-gate="sort">
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-sort"/></svg></span><h2>Practice: can I type this?</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> drop each of the six cards into the right bin. All records are made up.</p></div>
   <p class="sub" id="p1prog"></p>
   <div id="p1"></div>
+  <p class="gatemsg" id="g-sort" role="status"></p>
 </section>
 
-<section class="slide" id="s6">
-  <h2>The masking steps in more detail</h2>
-  <div class="tr" id="mask"></div>
-  <div class="warn"><p><strong>If you pasted something real by mistake.</strong> Tell a responsible person at once. You will not be blamed here.</p></div>
+<section class="slide" id="s6" data-gate="clean">
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-broom"/></svg></span><h2>The masking steps in more detail</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> run all seven steps and watch the made-up file change.</p></div>
+  <div class="doc" id="doc" aria-label="Made-up file being masked">
+    <p class="dname" data-on="6">copy-masked.pdf · new copy</p>
+    <p class="dname" data-off="6">job-notes.docx · original (made up)</p>
+    <p class="stampline" data-on="1">Rule checked: AI allowed, tool approved (example)</p>
+    <p data-off="2">Customer: Test Customer One · 00000 00000</p>
+    <p data-on="2">Customer: [CUSTOMER 1]</p>
+    <p class="note" data-off="3">Comment: “old note, call Test Person”</p>
+    <p class="hidden-row" data-off="4">Hidden sheet: phone list</p>
+    <p class="note" data-off="5">Properties: Author Test User · device TEST-PC</p>
+    <p>Work: completed. Pickup after 5 pm.</p>
+    <p class="ok" data-on="6">Search for real details: nothing found</p>
+    <p class="warnline" data-on="7">Found something real? Go back to a clean copy of the original.</p>
+  </div>
+  <div id="mask"></div>
+  <p class="gatemsg" id="g-clean" role="status"></p>
+  <div class="callout tip"><svg class="ic"><use href="#i-bulb"/></svg><p><strong>Pasted something real by mistake?</strong> Tell a responsible person at once. You will not be blamed here.</p></div>
 </section>
 
 <section class="slide pc" id="s7">
   <p class="kicker noprint">The card · back</p>
-  <div class="cardf">
+  <div class="cardf back">
     <span class="side">BACK · MASK AND ASK</span>
     <h2>Mask. Inspect. Declare.</h2>
     <div class="grp">MASKING STEPS</div>
@@ -95,32 +167,37 @@
     <div class="fill"><label for="f3">If unsure, ask:</label><input id="f3" type="text" autocomplete="off"></div>
     <div class="lim"><b>Unsure about the data, the permission or the disclosure?</b> Ask your instructor or supervisor, or the privacy contact, before you paste. Masking lowers the risk. It does not make a banned use allowed.</div>
   </div>
-  <div class="noprint"><button type="button" class="btn light" id="copyDf">Copy the disclosure sentence</button><p class="muted" id="dfMsg" role="status"></p></div>
+  <div class="noprint"><button type="button" class="btn light" id="copyDf"><svg class="ic"><use href="#i-copy"/></svg>Copy the disclosure sentence</button><p class="muted" id="dfMsg" role="status"></p></div>
 </section>
 
-<section class="slide" id="s8">
-  <h2>Practice: what is missing?</h2>
-  <p class="sub">A full disclosure says where AI helped, what you gave it, what you changed and who is responsible. Each made-up sentence is missing one part.</p>
+<section class="slide" id="s8" data-gate="puzzle">
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-puzzle"/></svg></span><h2>Practice: what is missing?</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> each made-up sentence has one empty slot. Tap the missing piece, four times.</p></div>
   <p class="muted" id="p2prog"></p>
   <div id="p2"></div>
+  <p class="gatemsg" id="g-puzzle" role="status"></p>
 </section>
 
-<section class="slide" id="s9">
-  <h2>Short prompts you can copy</h2>
-  <p class="sub">Use these with an approved AI tool. Replace the words in square brackets with field names or masked, made-up text. Never paste real values.</p>
+<section class="slide" id="s9" data-gate="prompts">
+  <div class="h"><span class="badge blue"><svg class="ic"><use href="#i-term"/></svg></span><h2>Short prompts you can copy</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> open all three prompt tabs. Use an approved tool; never paste real values.</p></div>
   <div id="prompts"></div>
+  <p class="gatemsg" id="g-prompts" role="status"></p>
   <h3>What a prompt cannot do</h3>
-  <div class="tr" id="lims"></div>
+  <div class="cannot" id="lims"></div>
 </section>
 
-<section class="slide" id="s10">
-  <h2>Quick check</h2>
+<section class="slide" id="s10" data-gate="quiz">
+  <div class="h"><span class="badge amber"><svg class="ic"><use href="#i-quiz"/></svg></span><h2>Quick check</h2></div>
+  <div class="callout task"><svg class="ic"><use href="#i-task"/></svg><p><strong>Your task:</strong> answer all five correctly. Wrong picks can be retried.</p></div>
+  <div class="dots" id="qdots" aria-hidden="true"></div>
   <p class="sub" id="qprog"></p>
   <div id="quiz"></div>
+  <p class="gatemsg" id="g-quiz" role="status"></p>
 </section>
 
 <section class="slide" id="s11" data-last="1">
-  <h2>Remember</h2>
+  <div class="h"><span class="badge green"><svg class="ic"><use href="#i-bulb"/></svg></span><h2>Remember</h2></div>
   <ol class="recap">
     <li>Check the host rule first. It decides if AI is allowed and how to disclose.</li>
     <li>Never type names, numbers, money, health, customer or confidential details, passwords or codes.</li>
@@ -128,17 +205,18 @@
     <li>Always declare where AI helped, what you gave it, what you changed and who is responsible.</li>
     <li>If you are unsure, ask your instructor or supervisor before you paste.</li>
   </ol>
-  <div class="box"><h3>Do this now</h3><p>Go back to the card back. Write your institution's or employer's rule in the three lines. Then pin the card above your workstation.</p></div>
-  <p class="srcnote">Print specification for the production team: A4 and A5 versions, recomposed for each size, in English and Gujarati. Print on 300 gsm matte stock with a matte or soft-touch lamination if used repeatedly. PDF/X-4 in CMYK with 3 mm bleed and 5 mm safe area. Print files are not part of this web page.<br>
+  <div class="callout task"><svg class="ic"><use href="#i-pin"/></svg><p><strong>Do this now:</strong> write your rule in the three lines on the card back. Then pin the card above your workstation.</p></div>
+  <details class="srcnote"><summary>Print specification, sources and codes</summary>
+  <p>Print specification for the production team: A4 and A5 versions, recomposed for each size, in English and Gujarati. Print on 300 gsm matte stock with a matte or soft-touch lamination if used repeatedly. PDF/X-4 in CMYK with 3 mm bleed and 5 mm safe area. Print files are not part of this web page.<br>
   Sources: the masking steps follow public redaction guidance from the US National Security Agency, for example "Hidden Data and Metadata in Adobe PDF Files" (2008). The rules for AI use and disclosure come from your own institution or employer, not from this page. A person must check these sources before release.<br>
-  Schema code: AAI-E-MC3-S03-CARD01. Section 3.3 Privacy, Disclosure and Ethics. Theory, 0.5 hours. Mapped criteria: PC 5.1 to 5.5. Non-compensatory: Element 5. Language of this page: English.</p>
+  Schema code: AAI-E-MC3-S03-CARD01. Section 3.3 Privacy, Disclosure and Ethics. Theory, 0.5 hours. Mapped criteria: PC 5.1 to 5.5. Non-compensatory: Element 5. Language of this page: English.</p></details>
 </section>
 
 </main>
 <nav class="nav" aria-label="Page navigation">
-  <button class="btn" id="back">Back</button>
+  <button type="button" class="btn glass" id="back">Back</button>
   <span class="pos" id="pos" aria-live="polite"></span>
-  <button class="btn primary" id="next">Next</button>
+  <button type="button" class="btn primary" id="next">Next</button>
 </nav>
 <script src="script.js"></script>
 </body>
