@@ -66,7 +66,7 @@
   never:function(){var n=count(seen);return n>=NEVER.length?'':'Open every tile ('+n+' of '+NEVER.length+').'},
   sort:function(){return sorted>=PRACT1.length?'':'Sort all the cards ('+sorted+' of '+PRACT1.length+').'},
   clean:function(){return ran>=MASK.length?'':'Run all the steps ('+ran+' of '+MASK.length+').'},
-  puzzle:function(){return solved>=PRACT2.length?'':'Fill every missing slot ('+solved+' of '+PRACT2.length+').'},
+  puzzle:function(){return solved>=PRACT2.length?'':'Find every missing part ('+solved+' of '+PRACT2.length+').'},
   prompts:function(){var n=count(tabsSeen);return n>=PROMPTS.length?'':'Open all the prompt tabs ('+n+' of '+PROMPTS.length+').'},
   quiz:function(){return S.q>=QZ.length?'':'Answer all the questions correctly ('+S.q+' of '+QZ.length+').'}
  };
@@ -134,6 +134,17 @@
   $('never').appendChild(b);
  });
 
+ /* ---------- mixed practice order, so the answers do not run 1st, 2nd, 3rd ---------- */
+ function mix(list,n){
+  var a=list.slice(),tries=0,same;
+  do{
+   for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}
+   same=a.filter(function(x,m){return x.a===m%n}).length;
+  }while(same>Math.floor(a.length/3)&&++tries<50);
+  return a;
+ }
+ var ORDER1=mix(PRACT1,OPT1.length),ORDER2=mix(PRACT2,OPT2.length);
+
  /* ---------- practice 1: drop each card into a bin ---------- */
  (function(){
   var st={k:0,score:0},box=$('p1'),tally=[0,0,0];
@@ -142,7 +153,7 @@
    if(st.k>=PRACT1.length){
     $('p1prog').textContent='Finished';var d=el('div','trophy');d.appendChild(el('b','',st.score+' of '+PRACT1.length));d.appendChild(el('span','','right on the first try'));box.appendChild(d);
    }else $('p1prog').textContent='Item '+(st.k+1)+' of '+PRACT1.length;
-   var it=PRACT1[st.k],card=it?el('div','msg',it.m):null,bins=el('div','bins'),tried=false;
+   var it=ORDER1[st.k],card=it?el('div','msg',it.m):null,bins=el('div','bins'),tried=false;
    var fb=el('div','fb');fb.setAttribute('role','status');fb.hidden=true;
    if(card)box.appendChild(card);
    OPT1.forEach(function(t,k){
@@ -218,7 +229,7 @@
  $('pocketClose').addEventListener('click',function(){play('back');closePocket()});
  $('pocket').addEventListener('click',function(e){if(e.target===$('pocket'))closePocket()});
 
- /* ---------- practice 2: fill the missing slot ---------- */
+ /* ---------- practice 2: tap the missing part ---------- */
  (function(){
   var st={k:0,score:0},box=$('p2');
   function r(){
@@ -226,18 +237,17 @@
    if(st.k>=PRACT2.length){
     $('p2prog').textContent='Finished';var d=el('div','trophy');d.appendChild(el('b','',st.score+' of '+PRACT2.length));d.appendChild(el('span','','right on the first try'));box.appendChild(d);return;
    }
-   var it=PRACT2[st.k],tried=false;$('p2prog').textContent='Item '+(st.k+1)+' of '+PRACT2.length;
+   var it=ORDER2[st.k],tried=false;$('p2prog').textContent='Item '+(st.k+1)+' of '+PRACT2.length;
    box.appendChild(el('p','quote',it.m));
-   var slots=el('div','slots');OPT2.forEach(function(t,k){var s=el('div','slot'+(k===it.a?' empty':''),k===it.a?'?':t);slots.appendChild(s)});box.appendChild(slots);
-   var pieces=el('div','pieces'),fb=el('div','fb');fb.setAttribute('role','status');fb.hidden=true;
+   var pieces=el('div','slots'),fb=el('div','fb');fb.setAttribute('role','status');fb.hidden=true;
    OPT2.forEach(function(t,k){
-    var b=btn('opt',t);
+    var b=btn('slot',t);
     b.addEventListener('click',function(){
      if(b.disabled)return;
      if(k===it.a){
       if(!tried)st.score++;solved++;
-      [].forEach.call(pieces.children,function(o){o.disabled=true});b.classList.add('right');
-      var s=slots.children[k];s.className='slot filled';s.textContent=t;
+      [].forEach.call(pieces.children,function(o){o.disabled=true});
+      [].forEach.call(pieces.children,function(o){o.className='slot '+(o===b?'missing':'has');o.appendChild(el('small','',o===b?'Missing':'\u2713 In the sentence'))});
       fb.textContent='Correct. '+it.e;fb.classList.add('ok');fb.hidden=false;play('correct');
       var nb=btn('btn primary',st.k===PRACT2.length-1?'See result':'Next item');
       nb.addEventListener('click',function(){st.k++;r();updateLock();play(st.k>=PRACT2.length?'win':'tap')});

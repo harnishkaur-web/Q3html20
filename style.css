@@ -190,10 +190,15 @@ body.intro main{padding:1.6rem 1.1rem;min-height:100vh;display:flex;flex-directi
 /* puzzle slots */
 .quote{font-size:1.1rem;font-weight:600;color:var(--ivory);border-left:4px solid var(--amber);background:var(--glass);border-radius:0 16px 16px 0;padding:.8rem 1rem}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:.8rem}
-.slot{display:flex;align-items:center;justify-content:center;text-align:center;min-height:4.2rem;padding:.4rem;border-radius:14px;font-size:.82rem;font-weight:700;line-height:1.3;border:1px solid var(--green);background:rgba(79,224,168,.14);color:var(--ivory)}
-.slot.empty{border:2px dashed var(--amber2);background:transparent;color:var(--amber2);font-size:1.5rem}
-.slot.filled{animation:turn .45s ease}
-.pieces{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;text-align:center;min-height:4.8rem;padding:.5rem;border-radius:14px;font-weight:700;line-height:1.3;cursor:pointer;border:1px solid var(--line);background:var(--glass);color:var(--ivory)}
+.slot:not(:disabled):hover{border-color:var(--blue)}
+.slot:disabled{cursor:default}
+.slot small{font-size:.72rem;font-weight:600}
+.slot.has{border-color:var(--green);background:rgba(79,224,168,.12)}
+.slot.has small{color:var(--green)}
+.slot.missing{border:2px dashed var(--amber2);background:rgba(243,171,49,.14);animation:turn .45s ease}
+.slot.missing small{color:var(--amber2)}
+.slot.wrong{border-color:var(--red);background:rgba(255,107,107,.1)}
 
 /* prompt console */
 .console{background:#05081C;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:.3rem}
@@ -216,7 +221,6 @@ body.intro main{padding:1.6rem 1.1rem;min-height:100vh;display:flex;flex-directi
 .dots i.c{background:var(--amber2)}
 .qtext{font-size:1.14rem;font-weight:700;color:var(--ivory)}
 .opt{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;cursor:pointer;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:.75rem 1rem;margin-bottom:.5rem;color:var(--ivory);font-weight:500}
-.pieces .opt{width:auto;flex:1 1 9rem;margin:0;justify-content:center;font-weight:700}
 .opt .key{flex:none;width:1.9rem;height:1.9rem;border-radius:10px;display:grid;place-items:center;border:1.5px solid var(--blue-l);color:#C9D2FF;font-weight:700;font-size:.85rem}
 .opt:not(:disabled):hover{border-color:var(--blue)}
 .opt:disabled{cursor:default}
